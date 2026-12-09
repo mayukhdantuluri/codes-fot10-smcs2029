@@ -5,7 +5,7 @@ Falcon Wing - Myoware Sensors
 Block X | Group 3
 Group Members: Mayukh Dantuluri, Edward Hou, Dez Murdock
 
-Last Edited on 2026-12-04, 08:00 UTC-5
+Last Edited on 2026-12-09, 09:00 UTC-5
 */
 
 // Summon the Servo class to use the Servo features
@@ -13,11 +13,11 @@ Last Edited on 2026-12-04, 08:00 UTC-5
 Servo myServo;
 
 // Pin constants
-const int MYOWARE_PIN = A0; // Connect MyoWare 'ENV' (or SIG) pin to A0
-const int SERVO_PIN = 9; // Green wire from SpringRC SM-S3317SR Servo Motor into D9, Blue wire into 5V, Black wire into GND
+const int MYOWARE_PIN = A0; // Orange wire from ENV into A0, Red wire into VIN, Yellow wire into GND
+const int SERVO_PIN = 9; // Blue wire from SpringRC SM-S3317SR Servo Motor into D9, Red wire into 5V, Green wire into GND
 
 // Servo signal values for SpringRC SM-S3317SR (It doesn't understand angles, just uses direction and speed (0-180))
-const int SPEED_STOP = 87; // 90 is supposed to be the default stop value but some motors could have an off-center value
+const int SPEED_STOP = 86; // 90 is supposed to be the default stop value but some motors could have an off-center value
 const int SPEED_CONSTANT = 15; // Constant speed to add or subtract from stopping position
 const int SPEED_0 = (SPEED_STOP - SPEED_CONSTANT); // Speed to open hand, use numbers lower than SPEED_STOP for counterclockwise rotation
 const int SPEED_1 = (SPEED_STOP + SPEED_CONSTANT); // Speed to close hand, use numbers higher than SPEED_STOP for clockwise rotation
@@ -26,7 +26,7 @@ const int ROTATE_DURATION = 250; // Amount of time (ms) it rotates in either dir
 // MyoWare Threshold & State Variables
 const int THRESHOLD = 400; // Muscle flex threshold (0-1023), to be modified using readings from the Serial Monitor
 bool lastAboveThreshold = false; // Tracks previous muscle state
-bool stateToggled = false; // false = 0 (open), true = 1 (close)
+bool stateToggled = false; // false = 0 (open hand), true = 1 (close hand)
 
 void setup() {
   pinMode(MYOWARE_PIN, INPUT);
@@ -38,7 +38,7 @@ void setup() {
 }
 
 void loop() {
-  int sensorValue = analogRead(MYOWARE_PIN); // Read the processed muscle voltage from the MyoWare
+  int sensorValue = analogRead(MYOWARE_PIN); // Read the processed muscle voltage from the Myoware
   Serial.println(sensorValue); // Print readings to help calibrate THRESHOLD
 
   bool isFlexed = (sensorValue > THRESHOLD); // Check if muscle voltage crosses above THRESHOLD
@@ -46,7 +46,7 @@ void loop() {
   // Detect if the arm flexes (1) or relaxes (0)
   if (!lastAboveThreshold && isFlexed) {
     stateToggled = !stateToggled; // Switch state between 1 and 0
-    Serial.println(stateToggled ? "1" : "0");
+    Serial.println(stateToggled ? "1 (OPEN)" : "0 (CLOSE)");
     
     if (stateToggled) {
       // 1 = Close hand, rotate clockwise
