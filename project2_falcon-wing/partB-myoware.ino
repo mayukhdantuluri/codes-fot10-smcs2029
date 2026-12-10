@@ -13,7 +13,7 @@ Last Edited on 2026-12-09, 09:00 UTC-5
 Servo myServo;
 
 // Pin constants
-const int MYOWARE_PIN = A0; // Orange wire from ENV into A0, Red wire into VIN, Yellow wire into GND
+const int MYOWARE_PIN = A0; // Orange wire from ENV into A0, Red wire from VIN into VIN, Yellow wire from GND into GND
 const int SERVO_PIN = 9; // Blue wire from SpringRC SM-S3317SR Servo Motor into D9, Red wire into 5V, Green wire into GND
 
 // Servo signal values for SpringRC SM-S3317SR (It doesn't understand angles, just uses direction and speed (0-180))
