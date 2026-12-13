@@ -46,7 +46,7 @@ void loop() {
   // Detect if the arm flexes (1) or relaxes (0)
   if (!lastAboveThreshold && isFlexed) {
     stateToggled = !stateToggled; // Switch state between 1 and 0
-    Serial.println(stateToggled ? "1 (OPEN)" : "0 (CLOSE)");
+    Serial.println(stateToggled ? "1 (OPEN)" : "0 (CLOSE)"); // 1 = close the hand, 0 = open the hand
     
     if (stateToggled) {
       // 1 = Close hand, rotate clockwise
