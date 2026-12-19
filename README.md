@@ -1,4 +1,7 @@
-# Project 1: LEGO Rover
+# Codes for FOT 10 in SMCS 2029
+These are the codes from all my projects in FOT 10 in the SMCS program in Poolesville HS.
+
+## Project 1: LEGO Rover
 **Dates:** 2026-08-31 to 2026-10-22
 
 **Language:** C++
@@ -11,7 +14,7 @@
 
 **Part C:** Enter an island, the Lego should navigate & announce changes in terrain. If it goes into the water, turn around and avoid it. If the touch sensors detect something, turn and move that way.
 
-# Project 2: Falcon Wing
+## Project 2: Falcon Wing
 **Dates:** 2026-10-26 to 2026-12-16
 
 **Language:** C++
